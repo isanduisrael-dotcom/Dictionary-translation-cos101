@@ -1,0 +1,64 @@
+hausa_translations.py
+# Interactive English -> Hausa Translator
+
+hausa_dict = {
+    "hello": "sannu",
+    "goodbye": "sai an jima",
+    "thank you": "na gode",
+    "water": "ruwa",
+    "food": "abinci",
+    "love": "soyayya",
+    "mother": "uwa",
+    "father": "uba",
+    "house": "gida",
+    "friend": "aboki",
+    "child": "yaro",
+    "book": "littafi",
+    "good": "mai kyau",
+    "bad": "mara kyau",
+    "money": "kudi",
+    "day": "rana",
+    "night": "dare",
+    "man": "namiji",
+    "woman": "mace",
+    "yes": "eh",
+    "no": "a'a"
+}
+
+def show_available_words():
+    """Display all English words that have a Hausa translation."""
+    print("Available words:")
+    for word in hausa_dict:
+        print(f" - {word}")
+
+def get_hausa(word):
+    """Return the Hausa translation of an English word."""
+    return hausa_dict.get(word.strip().lower())
+
+def main():
+    print("=== English to Hausa Translator ===\n")
+
+    show_available_words()
+
+    print("\nType a word from the list to see its Hausa translation.")
+    print("Type 'quit' to exit.\n")
+
+    while True:
+        word = input("Enter a word: ").strip()
+
+        if word.lower() == "quit":
+            print("Goodbye!")
+            break
+
+        if not word:
+            continue
+
+        translation = get_hausa(word)
+
+        if translation:
+            print(f"Hausa translation: {translation}")
+        else:
+            print("Sorry, this word is not available.")
+
+if __name__ == "__main__":
+    main()
