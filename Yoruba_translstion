@@ -1,0 +1,87 @@
+import tkinter as tk
+
+yoruba_dict = {
+    "hello": "Bawo",
+    "goodbye": "O dabọ",
+    "thank you": "Ẹ ṣé",
+    "water": "Omi",
+    "food": "Ounjẹ",
+    "love": "Ifẹ",
+    "mother": "Iya",
+    "father": "Baba",
+    "house": "Ile",
+    "friend": "Ọrẹ",
+    "child": "Ọmọ",
+    "book": "Iwe",
+    "good": "Dara",
+    "bad": "Buburu",
+    "money": "Owo",
+    "day": "Ọjọ",
+    "night": "Oru",
+    "man": "Ọkunrin",
+    "woman": "Obinrin",
+    "yes": "Bẹẹni"
+}
+
+
+def translate():
+    word = entry.get().strip().lower()
+
+    if word in yoruba_dict:
+        result_label.config(text=yoruba_dict[word])
+    else:
+        result_label.config(text="Word not found")
+
+
+# Create main window
+window = tk.Tk()
+window.title("English to Yoruba Dictionary")
+window.geometry("400x300")
+window.configure(bg="lightblue")
+
+# Heading
+heading = tk.Label(
+    window,
+    text="ENGLISH TO YORUBA DICTIONARY",
+    font=("Arial", 16, "bold"),
+    bg="lightblue"
+)
+heading.pack(pady=20)
+
+# Input
+tk.Label(
+    window,
+    text="Enter an English word:",
+    font=("Arial", 12),
+    bg="lightblue"
+).pack()
+
+entry = tk.Entry(window, font=("Arial", 12), width=25)
+entry.pack(pady=10)
+
+# Translate button
+tk.Button(
+    window,
+    text="Translate",
+    font=("Arial", 12, "bold"),
+    command=translate
+).pack(pady=10)
+
+# Result
+tk.Label(
+    window,
+    text="Yoruba Translation:",
+    font=("Arial", 12),
+    bg="lightblue"
+).pack(pady=10)
+
+result_label = tk.Label(
+    window,
+    text="",
+    font=("Arial", 16, "bold"),
+    bg="lightblue"
+)
+result_label.pack()
+
+# Run application
+window.mainloop()
